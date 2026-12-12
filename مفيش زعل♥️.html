@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>12/12 • 12:12:12 ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at 50% 45%, rgba(160, 10, 45, 0.25) 0%, rgba(18, 2, 8, 0.88) 55%, #030001 100%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Tajawal', sans-serif;
+    color: #fff;
+}
+
+/* النجوم */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    animation: twinkle infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.15; transform: scale(0.65); }
+    to { opacity: 0.95; transform: scale(1.45); }
+}
+
+/* شاشة العداد (1 2 3) */
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: radial-gradient(circle at center, #1c0209 0%, #030001 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.count-number {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: clamp(80px, 20vw, 150px);
+    background: linear-gradient(180deg, #ffffff 10%, #ff4d6d 60%, #a40024 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 35px rgba(255, 23, 68, 0.85));
+    animation: popNumber 0.85s ease-out forwards;
+}
+
+@keyframes popNumber {
+    0% { opacity: 0; transform: scale(0.4); }
+    40% { opacity: 1; transform: scale(1.12); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* الإطار الرئيسي */
+.frame {
+    width: min(92vw, 960px);
+    height: min(86dvh, 820px);
+    position: relative;
+    border: 1.5px solid rgba(255, 56, 96, 0.65);
+    border-radius: 30px;
+    background: linear-gradient(160deg, rgba(25, 3, 12, 0.45), rgba(8, 1, 4, 0.75));
+    backdrop-filter: blur(6px);
+    box-shadow:
+        0 0 25px rgba(255, 23, 68, 0.35),
+        0 0 70px rgba(190, 0, 45, 0.18),
+        inset 0 0 30px rgba(255, 45, 85, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    z-index: 2;
+    padding: 24px 16px 52px;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.frame.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.frame::before,
+.frame::after {
+    position: absolute;
+    background: #090105;
+    color: #ff6b8b;
+    direction: ltr;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: clamp(10px, 2.8vw, 13px);
+    letter-spacing: clamp(1.5px, 0.8vw, 4px);
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 77, 109, 0.45);
+    box-shadow: 0 0 14px rgba(255, 23, 68, 0.35);
+    white-space: nowrap;
+}
+
+.frame::before {
+    content: "♥ I LOVE YOU ♥ I LOVE YOU ♥";
+    top: -13px;
+}
+
+.frame::after {
+    content: "♥ I LOVE YOU ♥ I LOVE YOU ♥";
+    bottom: -13px;
+}
+
+/* شارة التاريخ والوقت */
+.moment-badge {
+    position: relative;
+    z-index: 6;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: rgba(255, 23, 68, 0.14);
+    border: 1px solid rgba(255, 117, 143, 0.45);
+    box-shadow: 0 0 18px rgba(255, 23, 68, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    direction: ltr;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: clamp(13px, 3.5vw, 17px);
+    letter-spacing: 1.5px;
+    color: #ffe5ec;
+    text-shadow: 0 0 10px rgba(255, 56, 96, 0.75);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 1s ease, transform 1s ease;
+    flex-shrink: 0;
+}
+
+.moment-badge.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.moment-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff4d6d;
+    box-shadow: 0 0 10px #ff1744;
+}
+
+/* حاوية القلب - مضبوطة لتناسب عرض وارتفاع الشاشة بدون خروج */
+.heart-container {
+    width: min(76vw, 56dvh, 420px);
+    aspect-ratio: 500 / 460;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.heart-container.beating {
+    animation: realisticHeartbeat 2.1s infinite ease-in-out;
+}
+
+.heart-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 0 22px rgba(255, 10, 65, 0.65));
+}
+
+/* مسارات القلب للرسم التدريجي */
+.heart-outer-path,
+.heart-inner-path {
+    fill-opacity: 0;
+    transition: fill-opacity 1.8s ease;
+}
+
+.heart-outer-path.filled,
+.heart-inner-path.filled {
+    fill-opacity: 1;
+}
+
+/* النص داخل القلب */
+.message {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58%;
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    font-size: clamp(14px, 3.6vw, 24px);
+    line-height: 1.75;
+    background: linear-gradient(180deg, #ffffff 25%, #ffd6e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(255, 23, 68, 0.85));
+    z-index: 5;
+}
+
+/* زر إعادة العرض الصغير */
+.replay-btn {
+    position: absolute;
+    bottom: 16px;
+    right: 18px;
+    z-index: 15;
+    background: rgba(255, 23, 68, 0.14);
+    color: #ffd6e0;
+    border: 1px solid rgba(255, 117, 143, 0.45);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 14px rgba(255, 23, 68, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: all 0.4s ease;
+}
+
+.replay-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.replay-btn:hover {
+    background: rgba(255, 23, 68, 0.32);
+    border-color: #ff4d6d;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(255, 23, 68, 0.55);
+    transform: scale(1.04);
+}
+
+.replay-btn:active {
+    transform: scale(0.96);
+}
+
+/* نبض القلب */
+@keyframes realisticHeartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.045); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.028); }
+    70%, 100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة العداد الأولية -->
+<div class="intro-screen" id="introScreen">
+    <div class="count-number" id="countNumber">1</div>
+</div>
+
+<!-- النجوم -->
+<div class="stars" id="stars"></div>
+
+<!-- المشهد الرئيسي -->
+<div class="frame" id="mainFrame">
+
+    <div class="moment-badge" id="momentBadge">
+        <span>12/12</span>
+        <span class="moment-dot"></span>
+        <span>12:12:12</span>
+    </div>
+
+    <div class="heart-container" id="heartContainer">
+        <svg class="heart-svg"
+             viewBox="0 0 500 460"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <radialGradient id="outerHeartGrad" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#ff3b6b"/>
+                    <stop offset="52%" stop-color="#c9002e"/>
+                    <stop offset="100%" stop-color="#4e0012"/>
+                </radialGradient>
+
+                <radialGradient id="innerHeartGrad" cx="50%" cy="45%" r="62%">
+                    <stop offset="0%" stop-color="#24000a"/>
+                    <stop offset="78%" stop-color="#0b0003"/>
+                    <stop offset="100%" stop-color="#020001"/>
+                </radialGradient>
+
+                <linearGradient id="strokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff8fa3"/>
+                    <stop offset="50%" stop-color="#ff1e4d"/>
+                    <stop offset="100%" stop-color="#7a001b"/>
+                </linearGradient>
+            </defs>
+
+            <!-- القلب الخارجي -->
+            <path
+                id="outerHeart"
+                class="heart-outer-path"
+                d="M250 430
+                C210 385 35 235 35 145
+                C35 45 160 5 250 115
+                C340 5 465 45 465 145
+                C465 235 290 385 250 430Z"
+                fill="url(#outerHeartGrad)"
+                stroke="#ff4d6d"
+                stroke-width="3"
+                stroke-linecap="round"
+            />
+
+            <!-- القلب الداخلي -->
+            <path
+                id="innerHeart"
+                class="heart-inner-path"
+                d="M250 365
+                C215 325 90 215 90 155
+                C90 90 175 65 250 145
+                C325 65 410 90 410 155
+                C410 215 285 325 250 365Z"
+                fill="url(#innerHeartGrad)"
+                stroke="url(#strokeGrad)"
+                stroke-width="4.5"
+                stroke-linecap="round"
+            />
+        </svg>
+
+        <!-- مكان كتابة الكلام -->
+        <div class="message" id="messageBox"></div>
+    </div>
+
+    <!-- زر إعادة العرض -->
+    <button class="replay-btn" id="replayBtn" title="إعادة العرض">
+        <span>↻</span>
+        <span>إعادة العرض</span>
+    </button>
+
+</div>
+
+<script>
+// 1. إنشاء النجوم
+const stars = document.getElementById("stars");
+const starColors = ["#ffffff", "#ffe5ec", "#ffb3c6", "#ffd6e0"];
+
+for (let i = 0; i < 140; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const size = Math.random() * 3.2 + 1;
+    const color = starColors[Math.floor(Math.random() * starColors.length)];
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.background = color;
+    star.style.boxShadow = `0 0 ${Math.round(size * 2.5)}px ${color}`;
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDuration = (Math.random() * 3 + 1.5) + "s";
+    star.style.animationDelay = (Math.random() * 3) + "s";
+
+    stars.appendChild(star);
+}
+
+// 2. العناصر والمتغيرات للتحكم في إعادة العرض
+const introScreen = document.getElementById("introScreen");
+const countNumber = document.getElementById("countNumber");
+const mainFrame = document.getElementById("mainFrame");
+const momentBadge = document.getElementById("momentBadge");
+const heartContainer = document.getElementById("heartContainer");
+const outerHeart = document.getElementById("outerHeart");
+const innerHeart = document.getElementById("innerHeart");
+const messageBox = document.getElementById("messageBox");
+const replayBtn = document.getElementById("replayBtn");
+
+const outerLen = outerHeart.getTotalLength();
+const innerLen = innerHeart.getTotalLength();
+
+let activeTimers = [];
+
+function clearAllTimers() {
+    activeTimers.forEach(id => {
+        clearTimeout(id);
+        clearInterval(id);
+    });
+    activeTimers = [];
+}
+
+// إعادة تهيئة العناصر لحالتها الأولى
+function resetScene() {
+    clearAllTimers();
+
+    replayBtn.classList.remove("visible");
+    momentBadge.classList.remove("visible");
+    heartContainer.classList.remove("beating");
+    mainFrame.classList.remove("show");
+
+    messageBox.innerHTML = "";
+
+    outerHeart.style.transition = "none";
+    innerHeart.style.transition = "none";
+    outerHeart.classList.remove("filled");
+    innerHeart.classList.remove("filled");
+
+    outerHeart.style.strokeDasharray = outerLen;
+    outerHeart.style.strokeDashoffset = outerLen;
+    innerHeart.style.strokeDasharray = innerLen;
+    innerHeart.style.strokeDashoffset = innerLen;
+
+    void outerHeart.getBoundingClientRect();
+
+    countNumber.textContent = "1";
+    countNumber.style.animation = "none";
+    void countNumber.offsetWidth;
+    countNumber.style.animation = "popNumber 0.85s ease-out forwards";
+
+    introScreen.classList.remove("hide");
+}
+
+// 3. دالة كتابة الكلام في ثانيتين (2000ms)
+function typeMessage(callback) {
+    const line1 = "لو كان الفراق عادي،";
+    const line2 = "مكنّاش فضلنا متعلقين بذكريات ❤️";
+    const fullText = line1 + "\n" + line2;
+
+    const totalDuration = 2000;
+    const stepTime = totalDuration / fullText.length;
+    let index = 0;
+
+    const timer = setInterval(() => {
+        index++;
+        const currentSlice = fullText.slice(0, index);
+        messageBox.innerHTML = currentSlice.replace("\n", "<br>");
+
+        if (index >= fullText.length) {
+            clearInterval(timer);
+            if (callback) callback();
+        }
+    }, stepTime);
+
+    activeTimers.push(timer);
+}
+
+// 4. دالة تكوين القلب في 5.5 ثواني
+function buildHeart() {
+    outerHeart.style.transition = "stroke-dashoffset 3.8s ease-in-out, fill-opacity 1.7s ease";
+    innerHeart.style.transition = "stroke-dashoffset 3.8s ease-in-out, fill-opacity 1.7s ease";
+
+    outerHeart.style.strokeDashoffset = "0";
+    innerHeart.style.strokeDashoffset = "0";
+
+    const fillTimer = setTimeout(() => {
+        outerHeart.classList.add("filled");
+        innerHeart.classList.add("filled");
+        momentBadge.classList.add("visible");
+    }, 3800);
+
+    const beatTimer = setTimeout(() => {
+        heartContainer.classList.add("beating");
+        replayBtn.classList.add("visible");
+    }, 5500);
+
+    activeTimers.push(fillTimer, beatTimer);
+}
+
+// 5. تسلسل البداية
+function startSequence() {
+    resetScene();
+    let count = 1;
+
+    const countInterval = setInterval(() => {
+        count++;
+        if (count <= 3) {
+            countNumber.textContent = count;
+            countNumber.style.animation = "none";
+            void countNumber.offsetWidth;
+            countNumber.style.animation = "popNumber 0.85s ease-out forwards";
+        } else {
+            clearInterval(countInterval);
+            introScreen.classList.add("hide");
+            mainFrame.classList.add("show");
+
+            const startTypingTimer = setTimeout(() => {
+                typeMessage(() => {
+                    buildHeart();
+                });
+            }, 400);
+
+            activeTimers.push(startTypingTimer);
+        }
+    }, 950);
+
+    activeTimers.push(countInterval);
+}
+
+replayBtn.addEventListener("click", startSequence);
+window.addEventListener("load", startSequence);
+</script>
+
+</body>
+</html>
